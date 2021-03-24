@@ -2,6 +2,13 @@
 
 Kiosc is a web-based platform to run Docker containers that expose graphical web user interfaces.
 
+## Notes
+
+- later one we might want want to look whether the command starts with a `#!` and then
+    - write the command contents into a temporary file
+    - bind-mount it read-only into the container, chmod +x
+    - run it
+
 ## Elsewhere
 
 - Portainer
