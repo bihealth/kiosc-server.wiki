@@ -52,7 +52,25 @@ Kiosc allows to:
 
 ### Superuser installs site-wide template
 
+- superusers can create site-wide container templates
+- site-wide templates can be copied to others but this loses the link
+
 ### Project contributor (or above) copies site-wide template to project
+
+- project contributors and above can "copy" site-wide templates to project
+- this links them to the project with all values but setting a foreign key to the site-wide template
+- project-wide templates can also be copied to other project-wide ones, optional foreign key to side-wide template remains at side-wide template
+
+### Project contributor (or above) applies changes from template to template or container
+
+- configuration can be copied from site-wide template to project-wide template or template to container by project contributor (or above) of the receiving entity
+- UI works as follows
+- display "there are changes between this and upstream"
+- display button "compare & apply"
+- button brings user to a view that displays the changed values side-by-side
+- checkboxes allow selecting which to copy
+- apply button changes the receiving entity
+- if containers are involved then they are restarted if necessary
 
 ### Project contributor (or above) creates project-wide template
 
