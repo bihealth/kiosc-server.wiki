@@ -40,6 +40,7 @@ Kiosc allows to:
     - could also have same definition of container project template with project `== None`
 - `ContainerProjectTemplate`
     - allows to define a template for a container (e.g., with preset for maximal memory usage or shell and environment variables)
+    - environment variables can be set as required
     - an optional link/foreign key to a site template exists when created from a site template
     - default values from container site templates are copied but a user interface is provided to compare site and project template, show differences and select values to copy over from site to project template
     - environment variables must be markable as "secret" and can only be set but not read (e.g., for 
@@ -47,8 +48,15 @@ Kiosc allows to:
     - a container in stopped, running, etc. state; needs to be able to reflect a container deleted in Docker
     - log information stored related to the container
     - environment variables must be markable as "secret" and can only be set but not read (e.g., for tokens/keys)
+    - define a "container port" on which a HTTP server must listen and a HTTP path
+    - when HTTP connections to `http://container:$container_port/$path/` return a 2xx or 3xx code then the container app is marked as "available"
+    - optionally, a heartbeat URL can be given that is checked instead
+    - a "timeout" interval defines how long a container can be started but not ready yet
+    - container is marked as "timeout exceeded" and "should" state is stopped and stop is applied
 
 ## User Stories
+
+All changes, whether automatic or manual should be reflected in the SODAR core timeline.
 
 ### Superuser creates site-wide template
 
@@ -70,18 +78,60 @@ Kiosc allows to:
 - button brings user to a view that displays the changed values side-by-side
 - checkboxes allow selecting which to copy
 - apply button changes the receiving entity
-- if containers are involved then they are restarted if necessary
+- if containers are involved then they are restarted if necessary (or flagged as "needs restart because of config change")
+- at a later point, a UI way should be provided to copy from one template to another that the user has read/write access to as necessary
+- secrets can never be copied
 
 ### Project contributor (or above) creates project-wide template
 
-### Project contributor (or above) creates container in project based on template
+- same as [Superuser creates site-wide template](#superuser-creates-site-wide-template) but for project contributors or above
 
-### Project contributor (or above) manages container state and parameters
+### Project contributor (or above) creates container in project
 
-### Project contributor (or above) inspects container state and logs
+- project contributors (or above) creates a container
+- environment variables and settings can be defined manually or
+- optionally, user can select a template to start from
+
+### Project contributor (or above) manages container parameters
+
+- project contributors (or above) can later update container parameters
+- copying values from the used template (if set) is implement similar to copying values from template to template
+- secrets can never be copied
+- containers are marked for restart if currently running, if user does not confirm then marked as "restart pending because of config change'
+
+### Project contributor (or above) manages container state
+
+- project contributors can flag container's "should" state (e.g., "running" or "stopped")
+- asynchronous container change state is triggered immediately
+
+### Project contributor (or above) inspects container config logs
+
+- project contributors (or above) can see container state and current log
+- LATER: when running, most current log should be updated automatically from server via JSON
 
 ### Project guest (or above) "opens" container
 
+- project guest (or above) can "open" a container, e.g. click on "view" button
+- if container is not running then set container "should" state as "running"
+- redirect to "container reverse proxy lobby"
+- an "activity loading" indicator is displayed
+- page is automatically reloaded (or updated with server using AJAX)
+- if startup fails, this is displayed
+- if startup succeeds, user is redirected to reverse proxy for the given container
+
 ### Containers are shutdown automatically after time span X
 
+- every time a user accesses the reverse proxy, this is logged in the database
+- if there is no log entry in the last time span X (container/template parameter, site-wide maximum through environment variable)
+- the container's should state is set to "stop"
+- asynchronous task for change in container state is started immediately
+
 ### Containers are deleted automatically if currently shutdown after time span X
+
+Similar to 
+
+## Container Network Logic
+
+### Initial Implementation
+
+### Later Version
