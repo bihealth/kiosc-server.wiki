@@ -2,6 +2,17 @@
 
 Kiosc is a web-based platform to run Docker containers that expose graphical web user interfaces.
 
+## Elsewhere
+
+- Portainer
+    - different scope, more general, we don't need any/all of their repositories, for example
+    - https://github.com/portainer/portainer
+    - might be worth looking into for learning about their management of docker container state
+- Admiral
+    - again much broader scope
+    - https://vmware.github.io/
+    - might be worth looking into for learning about their management of docker container state
+
 ## Features
 
 Kiosc allows to:
@@ -132,6 +143,32 @@ All changes, whether automatic or manual should be reflected in the SODAR core t
 
 ## Container Network Logic
 
-### Initial Implementation
+The following should be a global environment switch in Kiosc.
+Any change requires a Kiosc restart.
+Any restart where a change of this variable is detected (implies that it must be stored somewhere in the database) triggers a restart of all containers.
 
-### Later Version
+### Initial Implementation `default-bridge`
+
+- this is also useful when developing
+- the prototype implementation worked as follows and we can reuse this
+- Docker containers do not go into any special Docker network
+- each container needs a definition of the "container" port where the server running inside of the container is listening on
+- each container gets a unique, auto-generated high-port where the service is exposed on the host of the docker container
+- reverse proxy knows this and forwards `http://localhost:$host_port/...`
+- this implies that access to any high port has to be blocked on the kiosc server
+
+### Future Deployment Implementation `private-bridges`
+
+- kiosc has to run inside a container
+    - it is possible to have the code and everything (e.g., miniconda environment) on the host computer
+    - use a docker container having the same OS as the host/development compuer
+    - bind-mount these locations read-write into the container, e.g., to `/opt/miniconda3` and `/usr/app/src`
+    - launch a `docker run -it ubuntu:20.04 bash -i`
+    - then navigate into `/usr/app/src` and call `source /opt/miniconda3/bin/activate && python manage.py runserver`
+- a unique Docker network is created for each container
+- kiosc is attached to each such network and can now access the hosts using `http://$container_id:$container_port/...`
+- on cleanup of containers the private bridge networks have to be removed as well
+- this will require a change in network allocation as described here
+    - https://jareklipski.medium.com/docker-can-only-create-31-default-networks-e7f98f778626
+    - https://serverfault.com/questions/916941/configuring-docker-to-not-use-the-172-17-0-0-range
+- this completely isolates the individual docker containers which is a good thing
