@@ -23,3 +23,24 @@ Kiosc allows to:
     - site-wide definition of templates
     - project-wide definition of templates that are optionally linked to a site-wide template
     - containers can be created from either
+7. provide a site-wide view for admins
+    - of all containers defined in Kiosc with their state in Docker (can be "not found/deleted")
+    - of all containers running in Docker that are not represented in Kiosc
+    - of all other Docker entities and their links to containers in Kiosc (e.g., networks and volumes)
+8. provide site-wide admin commands to
+    - cleanup unused entities in Docker
+    - remove containers residing as "stopped" in Kiosc for time span X
+    - stop and clean everything in Docker known to Kiosc and reflect that status in Kiosc as well
+    - regular maintenance tasks to perform cleanup and stopping as described in the first two points
+
+## Models
+
+- `ContainerSiteTemplate`
+    - allows to define templates for containers and also project-wide container templates (see below)
+- `ContainerProjectTemplate`
+    - allows to define a template for a container (e.g., with preset for maximal memory usage or shell and environment variables)
+    - an optional link/foreign key to a site template exists when created from a site template
+    - default values from container site templates are copied but a user interface is provided to compare site and project template, show differences and select values to copy over from site to project template
+- `Container`
+    - a container in stoppe, running, etc. state; needs to be able to reflect a container deleted in Docker
+    - log information stored related to the container
