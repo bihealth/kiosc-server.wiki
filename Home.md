@@ -172,3 +172,12 @@ Any restart where a change of this variable is detected (implies that it must be
     - https://jareklipski.medium.com/docker-can-only-create-31-default-networks-e7f98f778626
     - https://serverfault.com/questions/916941/configuring-docker-to-not-use-the-172-17-0-0-range
 - this completely isolates the individual docker containers which is a good thing
+
+## Steps
+
+- define milestones
+    - features
+    - tasks
+- break into tickets
+- start out implementing first draft of basic SODAR core app with models
+- work on tickets
