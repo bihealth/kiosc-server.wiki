@@ -37,10 +37,33 @@ Kiosc allows to:
 
 - `ContainerSiteTemplate`
     - allows to define templates for containers and also project-wide container templates (see below)
+    - could also have same definition of container project template with project `== None`
 - `ContainerProjectTemplate`
     - allows to define a template for a container (e.g., with preset for maximal memory usage or shell and environment variables)
     - an optional link/foreign key to a site template exists when created from a site template
     - default values from container site templates are copied but a user interface is provided to compare site and project template, show differences and select values to copy over from site to project template
+    - environment variables must be markable as "secret" and can only be set but not read (e.g., for 
 - `Container`
-    - a container in stoppe, running, etc. state; needs to be able to reflect a container deleted in Docker
+    - a container in stopped, running, etc. state; needs to be able to reflect a container deleted in Docker
     - log information stored related to the container
+    - environment variables must be markable as "secret" and can only be set but not read (e.g., for tokens/keys)
+
+## User Stories
+
+### Superuser installs site-wide template
+
+### Project contributor (or above) copies site-wide template to project
+
+### Project contributor (or above) creates project-wide template
+
+### Project contributor (or above) creates container in project based on template
+
+### Project contributor (or above) manages container state and parameters
+
+### Project contributor (or above) inspects container state and logs
+
+### Project guest (or above) "opens" container
+
+### Containers are shutdown automatically after time span X
+
+### Containers are deleted automatically if currently shutdown after time span X
