@@ -126,9 +126,9 @@ All changes, whether automatic or manual should be reflected in the SODAR core t
 - the container's should state is set to "stop"
 - asynchronous task for change in container state is started immediately
 
-### Containers are deleted automatically if currently shutdown after time span X
+### Containers are cleaned up automatically if currently shutdown after time span X
 
-Similar to 
+- Similar to [Containers are shutdown automatically after time span X](#containers-are-shutdown-automatically-after-time-span-x), the entity in Docker corresponding to the Container record in Kiosc is cleaned up.
 
 ## Container Network Logic
 
