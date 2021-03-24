@@ -46,10 +46,8 @@ Kiosc allows to:
 
 ## Models
 
-- `ContainerSiteTemplate`
-    - allows to define templates for containers and also project-wide container templates (see below)
-    - could also have same definition of container project template with project `== None`
-- `ContainerProjectTemplate`
+- `ContainerTemplate`
+    - allows to define templates for containers, which can either be project-wide or site-wide (if `project==None`) 
     - allows to define a template for a container (e.g., with preset for maximal memory usage or shell and environment variables)
     - environment variables can be set as required
     - an optional link/foreign key to a site template exists when created from a site template
