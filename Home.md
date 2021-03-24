@@ -50,7 +50,7 @@ Kiosc allows to:
 
 ## User Stories
 
-### Superuser installs site-wide template
+### Superuser creates site-wide template
 
 - superusers can create site-wide container templates
 - site-wide templates can be copied to others but this loses the link
