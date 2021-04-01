@@ -184,8 +184,8 @@ Any restart where a change of this variable is detected (implies that it must be
     - [x] features
     - [x] tasks
 - [x] break into tickets
-- start out implementing first draft of basic SODAR core app with models
-- work on tickets
+- [ ] start out implementing first draft of basic SODAR core app with models
+- [ ] work on tickets
 
 # Milestones
 
