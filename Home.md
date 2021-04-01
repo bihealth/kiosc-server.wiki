@@ -180,10 +180,10 @@ Any restart where a change of this variable is detected (implies that it must be
 
 ## Steps
 
-- define milestones
-    - features
-    - tasks
-- break into tickets
+- [x] define milestones
+    - [x] features
+    - [x] tasks
+- [x] break into tickets
 - start out implementing first draft of basic SODAR core app with models
 - work on tickets
 
@@ -266,7 +266,6 @@ Add logging with timeline. Fetch logs from Docker container.
 
 - Add logging with timeline to tasks
 - Add logging with timeline to views
-- Fetch logs from Docker image and store in `LogEntryImage`
 - Fetch logs from Docker container and store in `LogEntryContainer`
 
 ## 0.1.3 - Sync status
